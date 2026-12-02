@@ -358,6 +358,16 @@ const definitions = [
     ],
   },
   {
+    id: "item:sr-16-bio-agent-sample",
+    kind: "ingredient",
+    name: {
+      en: "SR-16 Bio Agent Sample",
+      zhCN: "SR-16生物制剂样本",
+      zhCNOrigin: "community",
+    },
+    sourceIds: ["source:codcentral-sr16-sample", "source:dmztracker-field-upgrades-zh"],
+  },
+  {
     id: "item:stabilized-reagents",
     kind: "ingredient",
     name: {
@@ -1081,9 +1091,13 @@ const definitions = [
     name: {
       en: "Fulton Drop Marker",
       zhCN: "富尔顿空投指示器",
-      zhCNOrigin: "community",
+      zhCNOrigin: "official",
     },
-    sourceIds: ["source:hub-printer-catalog", "source:hub-printer-catalog-zh"],
+    sourceIds: [
+      "source:client-field-upgrades",
+      "source:hub-printer-catalog",
+      "source:hub-printer-catalog-zh",
+    ],
   },
   {
     id: "item:inflatable-decoy",
@@ -1182,6 +1196,7 @@ const definitions = [
       zhCNOrigin: "official",
     },
     sourceIds: [
+      "source:client-field-upgrades",
       "source:hub-printer-catalog",
       "source:hub-printer-catalog-zh",
       "source:official-progression-zh",
@@ -1232,6 +1247,41 @@ const definitions = [
       "source:hub-printer-catalog-zh",
       "source:official-progression-zh",
     ],
+  },
+  {
+    id: "item:consumable-box",
+    kind: "equipment",
+    category: "field-upgrade",
+    name: { en: "Consumable Box", zhCN: "消耗品箱", zhCNOrigin: "official" },
+    sourceIds: ["source:client-field-upgrades", "source:missionkey-fob"],
+  },
+  {
+    id: "item:medical-box",
+    kind: "equipment",
+    category: "field-upgrade",
+    name: { en: "Medical Box", zhCN: "医疗箱", zhCNOrigin: "official" },
+    sourceIds: ["source:client-field-upgrades", "source:missionkey-fob"],
+  },
+  {
+    id: "item:hazmat-box",
+    kind: "equipment",
+    category: "field-upgrade",
+    name: { en: "Hazmat Box", zhCN: "防化箱", zhCNOrigin: "official" },
+    sourceIds: ["source:client-field-upgrades", "source:missionkey-fob"],
+  },
+  {
+    id: "item:utility-box",
+    kind: "equipment",
+    category: "field-upgrade",
+    name: { en: "Utility Box", zhCN: "军需箱", zhCNOrigin: "official" },
+    sourceIds: ["source:client-field-upgrades", "source:missionkey-fob"],
+  },
+  {
+    id: "item:survivor-box",
+    kind: "equipment",
+    category: "field-upgrade",
+    name: { en: "Survivor Box", zhCN: "幸存者箱", zhCNOrigin: "official" },
+    sourceIds: ["source:client-field-upgrades", "source:missionkey-fob"],
   },
   {
     id: "item:advanced-uav",

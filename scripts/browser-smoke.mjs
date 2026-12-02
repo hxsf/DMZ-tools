@@ -242,7 +242,7 @@ try {
   await cacheReady(page);
   await dismissStatus(page);
   const imageRows = await checkImages(page);
-  assert.equal(imageRows.length, 96, "All 96 collected printer outputs must have images.");
+  assert.equal(imageRows.length, 101, "All collected printer outputs must have images.");
   assert.ok(
     imageRows.every((image) => image.width === image.height),
     "Items use square frames.",

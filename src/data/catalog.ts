@@ -8,8 +8,8 @@ import { sources } from "./sources";
 export const catalog = {
   schemaVersion: 1,
   game: "mw4-dmz",
-  dataVersion: "2026-11-18.s1-weapons.1",
-  collectedOn: "2026-11-18",
+  dataVersion: "2026-12-02.field-upgrades.1",
+  collectedOn: "2026-12-02",
   coverage: "sample",
   sources,
   items,

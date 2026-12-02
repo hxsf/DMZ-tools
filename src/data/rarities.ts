@@ -43,7 +43,6 @@ const definitions = [
   ["item:experimental-compounds", "legendary"],
   ["item:flash", "common"],
   ["item:frag-grenade", "common"],
-  ["item:fulton-drop-marker", "ultra"],
   ["item:gas-mask", "rare"],
   ["item:heartbeat-sensor", "uncommon"],
   ["item:high-tenacity-fibers", "rare"],
@@ -80,7 +79,6 @@ const definitions = [
   ["item:revive-pistol", "legendary"],
   ["item:rigid-synthetics", "uncommon"],
   ["item:riot-shield", "uncommon"],
-  ["item:sam-airburst-turret", "rare"],
   ["item:screamer-mine", "common"],
   ["item:secure-scavenger-backpack", "ultra"],
   ["item:sedative-inhaler", "uncommon"],
@@ -112,6 +110,17 @@ const definitions = [
   ["item:zip-gun", "common"],
 ] as const satisfies readonly (readonly [ItemId, ItemRarity])[];
 
+// 本组的中文客户端截图和 FOB 菜单可逐项核对。
+const fieldUpgrades = [
+  ["item:sam-airburst-turret", "rare"],
+  ["item:consumable-box", "epic"],
+  ["item:medical-box", "legendary"],
+  ["item:hazmat-box", "legendary"],
+  ["item:fulton-drop-marker", "ultra"],
+  ["item:utility-box", "ultra"],
+  ["item:survivor-box", "ultra"],
+] as const satisfies readonly (readonly [ItemId, ItemRarity])[];
+
 export const itemRarities: Readonly<Partial<Record<ItemId, Fact<ItemRarity>>>> = {
   ...Object.fromEntries(
     definitions.map(([id, value]) => [
@@ -123,6 +132,21 @@ export const itemRarities: Readonly<Partial<Record<ItemId, Fact<ItemRarity>>>> =
       } satisfies Fact<ItemRarity>,
     ]),
   ),
+  ...Object.fromEntries(
+    fieldUpgrades.map(([id, value]) => [
+      id,
+      {
+        status: "reported",
+        value,
+        sourceIds: ["source:client-field-upgrades", "source:missionkey-fob"],
+      } satisfies Fact<ItemRarity>,
+    ]),
+  ),
+  "item:sr-16-bio-agent-sample": {
+    status: "reported",
+    value: "legendary",
+    sourceIds: ["source:codcentral-sr16-sample", "source:dmztracker-field-upgrades-zh"],
+  },
   "item:staff-emergency-exfil-keycard": {
     status: "reported",
     value: "epic",

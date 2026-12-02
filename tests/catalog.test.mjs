@@ -82,10 +82,10 @@ test("配方及其所有冲突版本的材料引用、数量和能力引用完�
   });
 });
 
-test("稀有度覆盖已收集的108项物品，不把缺失或手册品质默认成武器品质", () => {
+test("稀有度覆盖已收集的114项物品，不把缺失或手册品质默认成武器品质", () => {
   const rarities = new Set(["common", "uncommon", "rare", "epic", "legendary", "ultra"]);
   const known = catalog.items.filter((item) => item.rarity);
-  assert.equal(known.length, 108);
+  assert.equal(known.length, 114);
   for (const item of known) {
     assert.ok(item.kind === "ingredient" || item.kind === "equipment");
     claims(item.rarity).forEach((claim) => assert.ok(rarities.has(claim.value)));
@@ -127,9 +127,9 @@ test("手册指向真实武器，手册定义与解锁规则一一对应", () =>
   }
 });
 
-test("打印目录覆盖全部九类及96种产出，武器不混入打印配方", () => {
-  assert.equal(catalog.recipes.length, 96);
-  assert.equal(new Set(catalog.recipes.map((recipe) => recipe.output.itemId)).size, 96);
+test("打印目录覆盖全部九类及101种产出，武器不混入打印配方", () => {
+  assert.equal(catalog.recipes.length, 101);
+  assert.equal(new Set(catalog.recipes.map((recipe) => recipe.output.itemId)).size, 101);
   const categories = {};
   for (const recipe of catalog.recipes) {
     const item = items.get(recipe.output.itemId);
@@ -137,11 +137,10 @@ test("打印目录覆盖全部九类及96种产出，武器不混入打印配方
     const category = item.kind === "ingredient" ? "ingredient" : item.category;
     categories[category] = (categories[category] ?? 0) + 1;
   }
-  // 2026-11-05 DMZHub 完整目录与 DMZTracker 去除升级后的目录相互核对。
   assert.deepEqual(categories, {
     consumable: 10,
     backpack: 10,
-    "field-upgrade": 16,
+    "field-upgrade": 21,
     ingredient: 14,
     armor: 8,
     tactical: 10,
@@ -184,4 +183,28 @@ test("X01 员工卡保留客户端名称、紫色品质与 FOB 材料，不把�
       "item:control-unit": 10,
     },
   );
+});
+
+test("五种战场升级箱使用 FOB 材料，单次产量和现金费用保留未知", () => {
+  const costs = {
+    "consumable-box": { synthetics: 120, "high-tenacity-fibers": 2, biomaterials: 4 },
+    "medical-box": { metals: 100, "stabilized-reagents": 1, "binding-catalyst": 4 },
+    "hazmat-box": { synthetics: 120, "alloyed-plating": 1, "nylon-cloth": 4 },
+    "utility-box": { "nano-structured-alloy": 1, "comms-module": 2, "printed-circuit-board": 6 },
+    "survivor-box": { "sr-16-bio-agent-sample": 1, "stabilized-reagents": 3, "nitro-compounds": 6 },
+  };
+  for (const [slug, expected] of Object.entries(costs)) {
+    const recipe = catalog.recipes.find((entry) => entry.output.itemId === `item:${slug}`);
+    assert.ok(recipe, slug);
+    assert.equal(recipe.output.quantity.status, "unknown");
+    assert.equal(recipe.cost.status, "reported");
+    assert.equal(recipe.cost.value.cash, null);
+    assert.deepEqual(
+      Object.fromEntries(recipe.cost.value.items.map(({ itemId, quantity }) => [itemId, quantity])),
+      Object.fromEntries(
+        Object.entries(expected).map(([id, quantity]) => [`item:${id}`, quantity]),
+      ),
+      slug,
+    );
+  }
 });

@@ -1,12 +1,12 @@
 # 游戏资料
 
-本目录保存带来源的游戏资料，供解锁跟踪、打印计算和需求清单使用。当前包含 180 个物品（112 项物品 / 材料、34 把武器、34 份手册）、96 个打印配方、5 个能力定义和 34 个武器手册解锁关系。`catalog.coverage` 仍为 `sample`：本批覆盖所查来源的普通打印配方与手册目录，不表示覆盖所有版本、永久升级或其他游戏物品。这里不保存用户库存、个人进度或网页原文；图片文件另存 `src/assets/third-party/`。
+本目录保存带来源的游戏资料，供解锁跟踪、打印计算和需求清单使用。当前包含 186 个物品（118 项物品 / 材料、34 把武器、34 份手册）、101 个打印配方、5 个能力定义和 34 个武器手册解锁关系。`catalog.coverage` 仍为 `sample`：本批覆盖所查来源的普通打印配方与手册目录，不表示覆盖所有版本、永久升级或其他游戏物品。这里不保存用户库存、个人进度或网页原文；图片文件另存 `src/assets/third-party/`。
 
 `catalog.ts` 聚合这些数据；各条记录通过本项目定义的稳定 ID 关联。ID 不冒充游戏内部 ID。类型、运行数据和用户存档分离，更新资料不改变用户记录。
 
 ## 本次覆盖
 
-当前收录 96 项打印配方：在 2026-11-05 核对的 95 项目录基础上，按客户端与具名页面补入 X01 员工紧急出口出入卡。原有目录逐项比对 [DMZHub 配方目录](https://dmzhub.gg/3d-printer)与 [DMZTracker 配方表](https://dmztracker.com/printer/)，保留旧 ID 和原始来源。分类数量如下：
+当前收录 101 项打印配方：在 2026-11-05 核对的 95 项目录基础上，补入员工紧急出口出入卡和五种战场升级箱。原有目录逐项比对 [DMZHub 配方目录](https://dmzhub.gg/3d-printer)与 [DMZTracker 配方表](https://dmztracker.com/printer/)，保留旧 ID 和原始来源。分类数量如下：
 
 | 类别     | 配方数 |
 | -------- | -----: |
@@ -16,12 +16,12 @@
 | 背包     |     10 |
 | 战术装备 |     10 |
 | 致命装备 |     11 |
-| 战场升级 |     16 |
+| 战场升级 |     21 |
 | 火力支援 |     10 |
 | 装备     |      7 |
-| 合计     |     96 |
+| 合计     |    101 |
 
-此前扩充 85 项普通配方和 93 个物品记录，本次另新增员工卡及其配方，覆盖产出物和直接消耗材料；配方成本、解锁条件及打印能力分别保留来源。永久升级不混入普通物品配方：另有 [9 组 34 档升级研究](../../docs/development/upgrades-research.md)，原始整理数据在 [`docs/external/mw4-dmz/upgrades.json`](../../docs/external/mw4-dmz/upgrades.json)，尚未接入 `catalog`、解锁界面或需求计算。
+五种箱子的简中名和稀有度来自客户端截图。幸存者箱在 FOB 和 X01 局内使用不同材料，计算器采用 FOB 配方，见[战场升级核对记录](../../docs/development/field-upgrades-verification.md)。永久升级不混入普通物品配方：另有 [9 组 34 档升级研究](../../docs/development/upgrades-research.md)，原始整理数据在 [`docs/external/mw4-dmz/upgrades.json`](../../docs/external/mw4-dmz/upgrades.json)，尚未接入 `catalog`、解锁界面或需求计算。
 
 武器手册覆盖 [DMZHub Weapon Manual Collection](https://dmzhub.gg/weapons/manuals) 的 34 条记录。首发 32 条与官方枪匠购买目录及用户提供的客户端截图对应，第一赛季新增的两条按官方赛季公告和具名手册页核对。`weapons.ts` 集中保存名称、分类及关联，`items.ts` 和 `manuals.ts` 据此生成物品与解锁映射，保留原有稳定 ID 和额外来源。首发官方与社区武器总表的 33 件包含近战刀，不能由总数推算为 33 种可解锁手册；刀具手册的社区资料存在分歧，未加入本目录，详见 [武器覆盖核对](../../docs/development/weapon-coverage.md)。
 
@@ -31,7 +31,7 @@
 
 ## 来源与日期
 
-来源标题、链接、类型、查阅日期、确知的发布日期 `publishedOn` 和更新时间 `updatedOn` 位于 [`sources.ts`](sources.ts)。原有目录查阅日期为 2026-11-05；X01 员工卡和本次客户端名称核对日期为 2026-11-18，详见 [核对记录](../../docs/development/x01-client-verification.md)。官方 FOB 指南发布于 2026-10-09，官方武器文章与等级表发布于 2026-10-19；它们描述首发前后机制，未标明独立更新时间，因此 `updatedOn` 为 `null`。
+来源标题、链接、类型、查阅日期、确知的发布日期 `publishedOn` 和更新时间 `updatedOn` 位于 [`sources.ts`](sources.ts)。原有目录查阅日期为 2026-11-05；X01 员工卡及战术装备名称于 2026-11-18 核对，详见 [核对记录](../../docs/development/x01-client-verification.md)。官方 FOB 指南发布于 2026-10-09，官方武器文章与等级表发布于 2026-10-19；它们描述首发前后机制，未标明独立更新时间，因此 `updatedOn` 为 `null`。
 
 DMZHub 普通配方及手册目录未给出明确的发布或更新日期，两项均保留 `null`；配方目录注明 Season 0，但未给出补丁版本。已有单页中明确标注的更新时间分别保留：镇静剂吸入器、小型安全背包、防辐射药为 2026-10-20，侦察无人机为 2026-10-21，三条既有中间材料配方为 2026-10-23，SANG 9mm 手册详情为 2026-10-30。无标签日期与 Added 日期不推断为正式发表日期。
 
@@ -39,7 +39,7 @@ DMZTracker 配方表的数据更新时间为 2026-11-02，CODMunity 配方规划
 
 客户端截图来源 `source:user-weapon-screenshots` 使用 `kind: "in-game"`，只证明截图中可见的名称和分类；未显示客户端构建号。社区中文站仍属于社区来源，不能因为使用中文就标为官方译名。
 
-原文、图像、商标等版权归原权利人；登记来源不改变其许可。应用资料只整理所需名称、分类、对应关系和数值事实，不复制网页正文。当前 146 张真实游戏图片通过 `images.ts` 按物品 ID 映射，手册复用对应枪图。逐图出处、原图链接与许可状态分别见 [DMZHub（119 张）](../assets/third-party/items/dmzhub/ATTRIBUTION.md)、[DMZTracker（23 张）](../assets/third-party/items/dmztracker/ATTRIBUTION.md)、[MW4Field（1 张）](../assets/third-party/items/mw4field/ATTRIBUTION.md)及 [GG Ranked（3 张）](../assets/third-party/items/ggranked/ATTRIBUTION.md)。配方来源 `dmztracker.com` 与图片来源 `dmztracker.gg` 分别登记，不混为同一 URL。
+原文、图像、商标等版权归原权利人；登记来源不改变其许可。应用资料只整理所需名称、分类、对应关系和数值事实，不复制网页正文。当前 152 张真实游戏图片通过 `images.ts` 按物品 ID 映射，手册复用对应枪图。逐图出处、原图链接与许可状态分别见 [DMZHub（119 张）](../assets/third-party/items/dmzhub/ATTRIBUTION.md)、[DMZTracker（23 张）](../assets/third-party/items/dmztracker/ATTRIBUTION.md)、[MW4Field（1 张）](../assets/third-party/items/mw4field/ATTRIBUTION.md)及 [GG Ranked（9 张）](../assets/third-party/items/ggranked/ATTRIBUTION.md)。配方来源 `dmztracker.com` 与图片来源 `dmztracker.gg` 分别登记，不混为同一 URL。
 
 ## 中文名称核对
 
@@ -49,7 +49,7 @@ DMZTracker 配方表的数据更新时间为 2026-11-02，CODMunity 配方规划
 
 ## 需要继续核对的字段
 
-1. **每次产量**：96 项配方仍全部为 `unknown`。网页列表的“+1”、可打印次数及计算器假设均不能证明产量；用户需显式填写单次产量，随制作目标保存，不改公共事实。
+1. **每次产量**：101 项配方仍全部为 `unknown`。网页列表的“+1”、可打印次数及计算器假设均不能证明产量；用户需显式填写单次产量，随制作目标保存，不改公共事实。
 2. **现金费用**：未明确确认不收现金，所有普通配方的 `cash` 暂为 `null`。手册售价、撤离奖励、截图中的购买价格不互相替代，也不用于推算制作费用。
 3. **材料打印升级**：精制／史诗材料打印能力的 `unlock` 仍为未知。开发参考中的升级费用、打印次数和前置关系尚未集成，不能据此自动授予能力或声称已支持升级跟踪。
 4. **7 项材料成本冲突**：起爆器（`recipe:detonators`）、爆破炸药（`recipe:door-breacher-charge`）、防辐射药（`recipe:radiation-blockers`）、自救包（`recipe:self-revive-kit`）、防弹插板箱（`recipe:armor-box`）、炸弹小飞机（`recipe:bomb-glider`）、一次性降落伞（`recipe:disposable-parachute`）。保留各来源的材料组合，不按多数或页面日期自动选定；确认前计算器阻止据其生成确定的材料需求。
@@ -57,7 +57,7 @@ DMZTracker 配方表的数据更新时间为 2026-11-02，CODMunity 配方规划
 
 ## 稀有度与图片底色
 
-`rarities.ts` 记录 2026-11-05 [DMZHub 配方目录](https://dmzhub.gg/3d-printer)中的产出物与材料 `rarity` 字段，再由 `items.ts` 合并为可选的 `Item.rarity: Fact<ItemRarity>`；同一材料的重复声明已核对一致。再补充客户端和具名页面确认的紫色员工卡，共 108 项：普通 16、精制 25、稀有 23、史诗 20、传奇 16、终极 8，覆盖全部 96 项配方产出以及 12 项其他材料。
+`rarities.ts` 记录 2026-11-05 [DMZHub 配方目录](https://dmzhub.gg/3d-printer)中的产出物与材料 `rarity` 字段，再由 `items.ts` 合并为可选的 `Item.rarity: Fact<ItemRarity>`；同一材料的重复声明已核对一致。员工卡、五种战场升级箱和 SR-16 样本的品质另有逐项来源。已收录 114 项稀有度，其中普通 16、精制 25、稀有 23、史诗 21、传奇 19、终极 10，覆盖 101 项打印产出和 13 项其他材料。
 
 四类基础资源没有收录固定稀有度，保留深灰资源图标底色。34 把枪械和 34 份手册尚未收集到可靠的固定稀有度，保持中性背景；不能从关联手册、截图名称颜色或枪械配件数量推断枪械品质。缺失不会被自动当作普通品质，冲突声明也不着色。
 
@@ -65,6 +65,6 @@ DMZTracker 配方表的数据更新时间为 2026-11-02，CODMunity 配方规划
 
 背景只应用于图片区域，整行卡片保持白底。构建时压缩图片并裁掉完全透明的外围留白；仓库原图、归属及用户解锁状态保持原样。公共 `ItemImage` 同时用于配方解锁、打印目录、已选物品和材料汇总。
 
-目录在分类内先排已解锁，再排未解锁，各自按白、绿、蓝、紫、金、红排序；缺失或冲突稀有度最后。截图确认的战术装备同级顺序单独保留，其余保留资料顺序。尚无证据确认客户端用英文名还是内部 ID 排列同级物品。
+目录在分类内先排已解锁，再排未解锁，各自按白、绿、蓝、紫、金、红排序；缺失或冲突稀有度最后。截图确认的战术装备和战场升级同级顺序单独保留，其余保留资料顺序。尚无证据确认客户端用英文名还是内部 ID 排列同级物品。
 
 本次按用户简中客户端确认 C4、探测手雷、电子元件等名称，旧名继续作为检索别名。员工卡 FOB 配方为 80 电子元件、6 印刷电路板、10 控制单元；X01 局内打印机的另一配方不与 FOB 混用，库存数字不作为单次产量。

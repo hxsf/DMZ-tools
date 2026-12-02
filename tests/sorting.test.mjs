@@ -137,3 +137,26 @@ test("已知截图顺序与未收录顺序混排时一致，筛选不会改变�
     );
   }
 });
+
+test("战场升级的名称、品质及同级顺序与简中客户端一致", () => {
+  const visible = [
+    ["sam-airburst-turret", "防空导弹", "rare"],
+    ["consumable-box", "消耗品箱", "epic"],
+    ["medical-box", "医疗箱", "legendary"],
+    ["hazmat-box", "防化箱", "legendary"],
+    ["fulton-drop-marker", "富尔顿空投指示器", "ultra"],
+    ["utility-box", "军需箱", "ultra"],
+    ["survivor-box", "幸存者箱", "ultra"],
+  ];
+  const byId = new Map(catalog.items.map((item) => [item.id, item]));
+  const rows = visible.map(([slug, name, rarity]) => {
+    const item = byId.get(`item:${slug}`);
+    assert.ok(item, slug);
+    assert.equal(item.category, "field-upgrade");
+    assert.equal(item.name.zhCN, name);
+    assert.equal(item.name.zhCNOrigin, "official");
+    assert.equal(item.rarity.value, rarity);
+    return { item, unlocked: false };
+  });
+  assert.deepEqual(sort(rows.toReversed()), rows);
+});

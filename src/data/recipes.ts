@@ -3226,6 +3226,154 @@ export const recipes = [
     },
   },
   {
+    id: "recipe:consumable-box",
+    output: {
+      itemId: "item:consumable-box",
+      quantity: { status: "unknown", note: "来源未明确每次打印的产量。" },
+    },
+    cost: {
+      status: "reported",
+      value: {
+        items: [
+          { itemId: "item:synthetics", quantity: 120 },
+          { itemId: "item:high-tenacity-fibers", quantity: 2 },
+          { itemId: "item:biomaterials", quantity: 4 },
+        ],
+        cash: null,
+      },
+      sourceIds: ["source:missionkey-fob", "source:codcentral-printer"],
+    },
+    unlock: {
+      status: "reported",
+      value: { kind: "mission", missionName: "X01 Orders (Page 2)" },
+      sourceIds: ["source:codcentral-printer"],
+    },
+    requires: {
+      status: "reported",
+      value: ["3d-printer", "field-upgrade-printing"],
+      sourceIds: ["source:missionkey-fob", "source:official-progression"],
+    },
+  },
+  {
+    id: "recipe:medical-box",
+    output: {
+      itemId: "item:medical-box",
+      quantity: { status: "unknown", note: "来源未明确每次打印的产量。" },
+    },
+    cost: {
+      status: "reported",
+      value: {
+        items: [
+          { itemId: "item:metals", quantity: 100 },
+          { itemId: "item:stabilized-reagents", quantity: 1 },
+          { itemId: "item:binding-catalyst", quantity: 4 },
+        ],
+        cash: null,
+      },
+      sourceIds: ["source:missionkey-fob", "source:codcentral-printer"],
+    },
+    unlock: {
+      status: "reported",
+      value: { kind: "mission", missionName: "X01 Orders (Page 2)" },
+      sourceIds: ["source:codcentral-printer"],
+    },
+    requires: {
+      status: "reported",
+      value: ["3d-printer", "field-upgrade-printing"],
+      sourceIds: ["source:missionkey-fob", "source:official-progression"],
+    },
+  },
+  {
+    id: "recipe:hazmat-box",
+    output: {
+      itemId: "item:hazmat-box",
+      quantity: { status: "unknown", note: "来源未明确每次打印的产量。" },
+    },
+    cost: {
+      status: "reported",
+      value: {
+        items: [
+          { itemId: "item:synthetics", quantity: 120 },
+          { itemId: "item:alloyed-plating", quantity: 1 },
+          { itemId: "item:nylon-cloth", quantity: 4 },
+        ],
+        cash: null,
+      },
+      sourceIds: ["source:missionkey-fob", "source:codcentral-printer"],
+    },
+    unlock: {
+      status: "reported",
+      value: { kind: "mission", missionName: "X01 Orders (Page 3)" },
+      sourceIds: ["source:codcentral-printer"],
+    },
+    requires: {
+      status: "reported",
+      value: ["3d-printer", "field-upgrade-printing"],
+      sourceIds: ["source:missionkey-fob", "source:official-progression"],
+    },
+  },
+  {
+    id: "recipe:utility-box",
+    output: {
+      itemId: "item:utility-box",
+      quantity: { status: "unknown", note: "来源未明确每次打印的产量。" },
+    },
+    cost: {
+      status: "reported",
+      value: {
+        items: [
+          { itemId: "item:nano-structured-alloy", quantity: 1 },
+          { itemId: "item:comms-module", quantity: 2 },
+          { itemId: "item:printed-circuit-board", quantity: 6 },
+        ],
+        cash: null,
+      },
+      sourceIds: ["source:missionkey-fob", "source:codcentral-printer"],
+    },
+    unlock: {
+      status: "reported",
+      value: { kind: "extract-recipe" },
+      sourceIds: ["source:missionkey-fob", "source:official-fob"],
+      note: "游戏内搜刮配方，撤离要求采用官方配方通则。",
+    },
+    requires: {
+      status: "reported",
+      value: ["3d-printer", "field-upgrade-printing"],
+      sourceIds: ["source:missionkey-fob", "source:official-progression"],
+    },
+  },
+  {
+    id: "recipe:survivor-box",
+    output: {
+      itemId: "item:survivor-box",
+      quantity: { status: "unknown", note: "来源未明确每次打印的产量。" },
+    },
+    cost: {
+      status: "reported",
+      value: {
+        items: [
+          { itemId: "item:sr-16-bio-agent-sample", quantity: 1 },
+          { itemId: "item:stabilized-reagents", quantity: 3 },
+          { itemId: "item:nitro-compounds", quantity: 6 },
+        ],
+        cash: null,
+      },
+      sourceIds: ["source:missionkey-survivor-box", "source:codcentral-survivor-box"],
+      note: "此处记录基地（FOB）打印机。X01 局内打印机另有配方。",
+    },
+    unlock: {
+      status: "reported",
+      value: { kind: "extract-recipe" },
+      sourceIds: ["source:missionkey-fob", "source:official-fob"],
+      note: "游戏内搜刮配方，撤离要求采用官方配方通则。",
+    },
+    requires: {
+      status: "reported",
+      value: ["3d-printer", "field-upgrade-printing"],
+      sourceIds: ["source:missionkey-fob", "source:official-progression"],
+    },
+  },
+  {
     id: "recipe:advanced-uav",
     output: {
       itemId: "item:advanced-uav",

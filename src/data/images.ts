@@ -25,6 +25,7 @@ import imageChemicals from "../assets/third-party/items/dmzhub/chemicals.webp";
 import imageClaymore from "../assets/third-party/items/dmzhub/claymore.webp";
 import imageCombatDrone from "../assets/third-party/items/dmzhub/combat-drone.webp";
 import imageCommsModule from "../assets/third-party/items/dmzhub/comms-module.webp";
+import imageConsumableBox from "../assets/third-party/items/ggranked/consumable-box.webp";
 import imageControlUnit from "../assets/third-party/items/dmzhub/control-unit.webp";
 import imageCpu from "../assets/third-party/items/dmzhub/cpu.webp";
 import imageCronenOsprey from "../assets/third-party/items/ggranked/cronen-osprey.webp";
@@ -48,6 +49,7 @@ import imageFlash from "../assets/third-party/items/dmzhub/flash.webp";
 import imageFragGrenade from "../assets/third-party/items/dmzhub/frag-grenade.webp";
 import imageFultonDropMarker from "../assets/third-party/items/dmzhub/fulton-drop-marker.webp";
 import imageGasMask from "../assets/third-party/items/dmzhub/gas-mask.webp";
+import imageHazmatBox from "../assets/third-party/items/ggranked/hazmat-box.webp";
 import imageHeartbeatSensor from "../assets/third-party/items/dmzhub/heartbeat-sensor.webp";
 import imageHighTenacityFibers from "../assets/third-party/items/dmzhub/high-tenacity-fibers.webp";
 import imageHyeonBurst from "../assets/third-party/items/dmzhub/hyeon-burst.webp";
@@ -59,6 +61,7 @@ import imageLargeBackpack from "../assets/third-party/items/dmzhub/large-backpac
 import imageLargeScavengerBackpack from "../assets/third-party/items/dmzhub/large-scavenger-backpack.webp";
 import imageLargeSecureBackpack from "../assets/third-party/items/dmzhub/large-secure-backpack.webp";
 import imageM4 from "../assets/third-party/items/dmzhub/m4.webp";
+import imageMedicalBox from "../assets/third-party/items/ggranked/medical-box.webp";
 import imageMediumBackpack from "../assets/third-party/items/dmzhub/medium-backpack.webp";
 import imageMediumScavengerBackpack from "../assets/third-party/items/dmzhub/medium-scavenger-backpack.webp";
 import imageMediumSecureBackpack from "../assets/third-party/items/dmzhub/medium-secure-backpack.webp";
@@ -105,12 +108,14 @@ import imageSmokeGrenade from "../assets/third-party/items/dmzhub/smoke-grenade.
 import imageSmokeWall from "../assets/third-party/items/dmzhub/smoke-wall.webp";
 import imageSnapshotGrenade from "../assets/third-party/items/dmzhub/snapshot-grenade.webp";
 import imageSpotterScope from "../assets/third-party/items/dmzhub/spotter-scope.webp";
+import imageSr16BioAgentSample from "../assets/third-party/items/ggranked/sr-16-bio-agent-sample.webp";
 import imageStabilizedReagents from "../assets/third-party/items/dmzhub/stabilized-reagents.webp";
 import imageStaffEmergencyExfilKeycard from "../assets/third-party/items/ggranked/staff-emergency-exfil-keycard.webp";
 import imageStim from "../assets/third-party/items/dmzhub/stim.webp";
 import imageStockRod from "../assets/third-party/items/dmzhub/stock-rod.webp";
 import imageStructuralAlloy from "../assets/third-party/items/dmzhub/structural-alloy.webp";
 import imageStunGrenade from "../assets/third-party/items/dmzhub/stun-grenade.webp";
+import imageSurvivorBox from "../assets/third-party/items/ggranked/survivor-box.webp";
 import imageSynthetics from "../assets/third-party/items/dmzhub/synthetics.webp";
 import imageTemperedArmorVest from "../assets/third-party/items/dmzhub/tempered-armor-vest.webp";
 import imageThermite from "../assets/third-party/items/dmzhub/thermite.webp";
@@ -119,6 +124,7 @@ import imageTripWire from "../assets/third-party/items/dmzhub/trip-wire.webp";
 import imageTrophySystem from "../assets/third-party/items/dmzhub/trophy-system.webp";
 import imageTurnedComponents from "../assets/third-party/items/dmzhub/turned-components.webp";
 import imageUav from "../assets/third-party/items/dmzhub/uav.webp";
+import imageUtilityBox from "../assets/third-party/items/ggranked/utility-box.webp";
 import imageVolatileExplosives from "../assets/third-party/items/dmzhub/volatile-explosives.webp";
 import imageWeakNightVisionGoggles from "../assets/third-party/items/dmzhub/weak-night-vision-goggles.webp";
 import imageZipGun from "../assets/third-party/items/dmzhub/zip-gun.webp";
@@ -179,6 +185,7 @@ export const itemImages: Partial<Record<ItemId, string>> = {
   "item:claymore": imageClaymore,
   "item:combat-drone": imageCombatDrone,
   "item:comms-module": imageCommsModule,
+  "item:consumable-box": imageConsumableBox,
   "item:control-unit": imageControlUnit,
   "item:cpu": imageCpu,
   "item:cronen-osprey": imageCronenOsprey,
@@ -204,6 +211,7 @@ export const itemImages: Partial<Record<ItemId, string>> = {
   "item:fulton-drop-marker": imageFultonDropMarker,
   "item:gas-mask": imageGasMask,
   "item:han-86": imageHan86,
+  "item:hazmat-box": imageHazmatBox,
   "item:heartbeat-sensor": imageHeartbeatSensor,
   "item:high-tenacity-fibers": imageHighTenacityFibers,
   "item:hyeon-burst": imageHyeonBurst,
@@ -219,6 +227,7 @@ export const itemImages: Partial<Record<ItemId, string>> = {
   "item:large-secure-backpack": imageLargeSecureBackpack,
   "item:m4": imageM4,
   "item:mar-9": imageMar9,
+  "item:medical-box": imageMedicalBox,
   "item:medium-backpack": imageMediumBackpack,
   "item:medium-scavenger-backpack": imageMediumScavengerBackpack,
   "item:medium-secure-backpack": imageMediumSecureBackpack,
@@ -275,12 +284,14 @@ export const itemImages: Partial<Record<ItemId, string>> = {
   "item:smoke-wall": imageSmokeWall,
   "item:snapshot-grenade": imageSnapshotGrenade,
   "item:spotter-scope": imageSpotterScope,
+  "item:sr-16-bio-agent-sample": imageSr16BioAgentSample,
   "item:stabilized-reagents": imageStabilizedReagents,
   "item:staff-emergency-exfil-keycard": imageStaffEmergencyExfilKeycard,
   "item:stim": imageStim,
   "item:stock-rod": imageStockRod,
   "item:structural-alloy": imageStructuralAlloy,
   "item:stun-grenade": imageStunGrenade,
+  "item:survivor-box": imageSurvivorBox,
   "item:synthetics": imageSynthetics,
   "item:tempered-armor-vest": imageTemperedArmorVest,
   "item:thermite": imageThermite,
@@ -291,6 +302,7 @@ export const itemImages: Partial<Record<ItemId, string>> = {
   "item:type-73": imageType73,
   "item:uav": imageUav,
   "item:vel-46": imageVel46,
+  "item:utility-box": imageUtilityBox,
   "item:volatile-explosives": imageVolatileExplosives,
   "item:warlord": imageWarlord,
   "item:weak-night-vision-goggles": imageWeakNightVisionGoggles,
