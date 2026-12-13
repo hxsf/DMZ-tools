@@ -7,7 +7,7 @@ const dist = join(root, "dist");
 const index = join(dist, "index.html");
 
 // Pages 按目录提供入口，直接访问或刷新工具路由不依赖服务器回退。
-for (const route of ["recipes", "weapon-manuals", "printer", "requirements", "traits"]) {
+for (const route of ["recipes", "weapon-manuals", "printer", "requirements", "traits", "map"]) {
   const directory = join(dist, route);
   await mkdir(directory, { recursive: true });
   await copyFile(index, join(directory, "index.html"));
@@ -20,6 +20,10 @@ for (const name of ["LICENSE", "THIRD_PARTY_NOTICES.md"]) {
   await copyFile(join(root, name), join(dist, name));
 }
 await mkdir(join(dist, "third-party"), { recursive: true });
+await copyFile(
+  join(root, "src/assets/third-party/maps/ATTRIBUTION.md"),
+  join(dist, "third-party/hajin-map.md"),
+);
 for (const kind of ["items", "perks"]) {
   const directory = join(root, "src/assets/third-party", kind);
   for (const source of await readdir(directory, { withFileTypes: true })) {

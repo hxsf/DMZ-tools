@@ -152,7 +152,7 @@ h3 {
   display: flex;
   gap: 7px;
   align-items: center;
-  padding: 0 14px;
+  padding: 0 12px;
   color: #515d70;
   text-decoration: none;
   font-weight: 600;
@@ -803,7 +803,7 @@ details:not([open]) > summary > .icon {
     gap: 0;
   }
   .app-navigation a {
-    padding: 0 12px;
+    padding: 0 9px;
   }
   .app-content {
     padding: 20px;
@@ -838,7 +838,7 @@ details:not([open]) > summary > .icon {
     padding-right: 12px;
   }
 }
-@media (min-width: 721px) and (max-width: 860px) {
+@media (min-width: 721px) and (max-width: 960px) {
   .nav-long {
     display: none;
   }
@@ -1108,6 +1108,9 @@ details:not([open]) > summary > .icon {
   }
 }
 @media (max-width: 360px) {
+  .app-navigation:lang(en) a {
+    font-size: 10px;
+  }
   .app-content {
     padding-left: 8px;
     padding-right: 8px;

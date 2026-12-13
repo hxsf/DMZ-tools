@@ -1,0 +1,54 @@
+.map-viewport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.map-viewport:active {
+  cursor: grabbing;
+}
+.map-viewport-controls {
+  position: absolute;
+  inset: 12px 12px auto auto;
+  z-index: 10;
+  display: grid;
+  background: #fff;
+  box-shadow: 0 1px 8px rgb(8 16 28 / 28%);
+  border-radius: 7px;
+  cursor: default;
+}
+.map-viewport-controls button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.map-viewport-controls button + button {
+  border-top: 1px solid var(--border);
+}
+.map-viewport-controls button:first-child {
+  border-radius: 7px 7px 0 0;
+}
+.map-viewport-controls button:last-child {
+  border-radius: 0 0 7px 7px;
+}
+.map-viewport-controls button:hover:not(:disabled) {
+  color: var(--blue);
+}
+.map-viewport-controls button:focus-visible {
+  position: relative;
+  outline-offset: -3px;
+}
+@media (pointer: coarse) {
+  .map-viewport-controls button {
+    width: 44px;
+    min-height: 44px;
+  }
+}

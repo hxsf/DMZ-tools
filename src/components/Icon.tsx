@@ -11,8 +11,26 @@ import minus from "@tabler/icons/outline/minus.svg?raw";
 import trash from "@tabler/icons/outline/trash.svg?raw";
 import language from "@tabler/icons/outline/language.svg?raw";
 import close from "@tabler/icons/outline/x.svg?raw";
+import map from "@tabler/icons/outline/map.svg?raw";
+import key from "@tabler/icons/outline/key.svg?raw";
+import lock from "@tabler/icons/outline/lock.svg?raw";
+import password from "@tabler/icons/outline/dialpad.svg?raw";
+import exit from "@tabler/icons/outline/door-exit.svg?raw";
+import focus from "@tabler/icons/outline/focus-2.svg?raw";
+import back from "@tabler/icons/outline/arrow-left.svg?raw";
+import list from "@tabler/icons/outline/list.svg?raw";
+import spawn from "@tabler/icons/outline/current-location.svg?raw";
 
 const icons = {
+  map,
+  key,
+  lock,
+  password,
+  exit,
+  focus,
+  back,
+  list,
+  spawn,
   book,
   flask,
   calculator,

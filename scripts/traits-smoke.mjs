@@ -86,7 +86,7 @@ async function assertNavFits(page) {
       return { left: box.left, right: box.right, width: box.width, viewport: innerWidth };
     }),
   );
-  assert.equal(boxes.length, 5);
+  assert.equal(boxes.length, 6);
   assert.ok(boxes.every((box) => box.width > 0 && box.left >= -1 && box.right <= box.viewport + 1));
 }
 

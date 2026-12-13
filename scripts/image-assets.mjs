@@ -105,7 +105,7 @@ export function gameImageAssets() {
     async load(id) {
       const [file, query = ""] = id.split("?", 2);
       const normalized = file.replaceAll("\\", "/");
-      if (!/\/src\/assets\/third-party\/.+\.webp$/.test(normalized)) return;
+      if (!/\/src\/assets\/third-party\/items\/.+\.webp$/.test(normalized)) return;
       const parameters = new URLSearchParams(query);
       if ([...parameters.keys()].some((key) => key !== "url" && key !== "import")) return;
 

@@ -21,6 +21,8 @@ try {
       "src/stores/app.ts",
       "src/calculations/materials.ts",
       "src/data/catalog.ts",
+      "src/data/hajin.ts",
+      "src/data/map.ts",
       "src/data/sorting.ts",
     ]
       .map((path) => `export * from ${JSON.stringify(resolve(root, path))};`)

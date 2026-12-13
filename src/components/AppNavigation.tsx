@@ -9,6 +9,7 @@ const links = [
   { href: "/printer", key: "printer", icon: "calculator" },
   { href: "/requirements", key: "requirements", icon: "checklist" },
   { href: "/traits", key: "perks", icon: "hierarchy" },
+  { href: "/map", key: "map", icon: "map" },
 ] as const;
 
 export function AppNavigation() {

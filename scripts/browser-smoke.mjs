@@ -110,9 +110,11 @@ async function waitForApp(page, route) {
       ? ".printer-page"
       : route === "requirements"
         ? ".requirements-page"
-        : route === "traits"
-          ? ".perks-page"
-          : ".unlock-page";
+        : route === "map"
+          ? ".map-viewport"
+          : route === "traits"
+            ? ".perks-page"
+            : ".unlock-page";
   await page.locator(selector).waitFor();
 }
 
@@ -516,6 +518,7 @@ try {
     ["weapon-manuals/", "weapon-manuals"],
     ["requirements", "requirements"],
     ["traits/", "traits"],
+    ["map/", "map"],
     ["recipes/", "recipes"],
   ]) {
     navigationSerial += 1;
@@ -523,7 +526,28 @@ try {
     await offlinePage.goto(url(path));
     await waitForApp(offlinePage, route);
     offlinePhase = "offline-check:" + route;
-    if (route === "traits") await checkOfflineTraits(offlinePage);
+    if (route === "map") {
+      const width = await offlinePage.locator(".hajin-base").evaluate(async (image) => {
+        await image.decode();
+        return image.naturalWidth;
+      });
+      assert.equal(width, 4096, "Map must retain the original pixel scale in offline builds.");
+      await offlinePage.getByRole("searchbox").fill("民俗艺术学校");
+      await offlinePage
+        .locator(".hajin-result")
+        .filter({ hasText: "民俗艺术学校" })
+        .first()
+        .click();
+      await offlinePage
+        .locator(".hajin-detail .hajin-result")
+        .filter({ hasText: "主管办公室" })
+        .click();
+      await offlinePage
+        .locator(".hajin-detail .hajin-result")
+        .filter({ hasText: "左金库" })
+        .click();
+      assert.match(await offlinePage.locator(".hajin-detail p").innerText(), /17/);
+    } else if (route === "traits") await checkOfflineTraits(offlinePage);
     else if (route !== "requirements") await checkImages(offlinePage);
     await offlinePage.waitForLoadState("networkidle");
   }
@@ -541,7 +565,7 @@ try {
     storedBefore,
   );
   report("offline", {
-    routes: 5,
+    routes: 6,
     failedResourceRequests: offlineFailures.length,
     unavailableUpdateProbes: offlineUpdateProbes.length,
     navigationAborts,

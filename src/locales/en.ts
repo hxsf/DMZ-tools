@@ -1,7 +1,9 @@
+import { mapEn } from "./map";
 import { perksEn } from "./perks";
 import { unlockEn } from "./unlock";
 
 export default {
+  map: mapEn,
   perks: perksEn,
   unlock: unlockEn,
   pwa: {
@@ -42,6 +44,8 @@ export default {
     home: "Back to recipes",
   },
   nav: {
+    map: "Hajin map",
+    mapShort: "Map",
     perks: "Traits",
     perksShort: "Traits",
     recipes: "Recipes",

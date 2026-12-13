@@ -1,7 +1,9 @@
+import { mapZh } from "./map";
 import { perksZh } from "./perks";
 import { unlockZh } from "./unlock";
 
 export default {
+  map: mapZh,
   perks: perksZh,
   unlock: unlockZh,
   pwa: {
@@ -42,6 +44,8 @@ export default {
     home: "返回配方解锁",
   },
   nav: {
+    map: "河津地图",
+    mapShort: "地图",
     perks: "特性",
     perksShort: "特性",
     recipes: "配方解锁",
